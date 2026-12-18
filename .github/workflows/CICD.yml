@@ -18,6 +18,7 @@ jobs:
 
   # Job 2: Build the application
   build:
+   needs: [code]
     runs-on: ubuntu-latest
     needs: code
     steps:
@@ -26,6 +27,7 @@ jobs:
 
   # Job 3: Run test cases
   test:
+    needs: [build]
     runs-on: ubuntu-latest
     needs: build
     steps:
@@ -34,6 +36,7 @@ jobs:
 
   # Job 4: Deploy the application
   deploy:
+    needs: [build,test]
     runs-on: ubuntu-latest
     needs: test
     steps:
