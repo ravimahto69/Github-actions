@@ -1,0 +1,41 @@
+
+# Workflow name
+name: CICD
+
+# Workflow trigger
+on:
+  workflow_dispatch:
+
+# Define jobs
+jobs:
+
+  # Job 1: Clone the source code
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cloning the code
+        run: echo "Cloning the code"
+
+  # Job 2: Build the application
+  build:
+    runs-on: ubuntu-latest
+    needs: code
+    steps:
+      - name: Build using Docker
+        run: echo "Building using Docker"
+
+  # Job 3: Run test cases
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Running test cases
+        run: echo "Running test cases"
+
+  # Job 4: Deploy the application
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Deploying in machine
+        run: echo "Deploying in machine"
