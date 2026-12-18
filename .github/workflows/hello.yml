@@ -1,14 +1,26 @@
 
-#Workflow  must have name 
+# Workflow name displayed in GitHub Actions
 name: Hello
-on: 
+
+# Defines when the workflow should run
+on:
+  # Allows manual execution from GitHub Actions
   workflow_dispatch:
 
-# jobs should  be inside  the wrkflows
+# Defines all jobs in the workflow
 jobs:
-  say-hello:
-      runs-on: ubuntu-latest     
-  steps:
-        - name: say hello to everyone
-        run: echo "Hello dosto"
 
+  # Job identification / job ID
+  say-hello:
+
+    # Specifies the operating system for the runner
+    runs-on: ubuntu-latest
+
+    # Defines the steps to execute
+    steps:
+
+      # Step identification / step name
+      - name: Say hello to everyone
+
+        # Command executed by the runner
+        run: echo "Hello dosto"
