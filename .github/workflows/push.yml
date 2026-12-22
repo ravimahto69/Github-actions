@@ -23,4 +23,4 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags:  ${{ vars.DOCKERHUB_USERNAME }}/Github-actions-main:latest
+          tags:  ${{ vars.DOCKERHUB_USERNAME }}/github-actions:latest
